@@ -23,6 +23,26 @@ window/stretch/aspect="expand"
 
 project/assembly_name="AbacusSandbox"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/gdUnit4/plugin.cfg")
+
+[gdunit4]
+
+settings/test/test_discovery=true
+ui/toolbar/run_overall=true
+templates/testsuite/GDScript="# GdUnit generated TestSuite
+class_name ${suite_class_name}
+extends GdUnitTestSuite
+@warning_ignore('unused_parameter')
+@warning_ignore('return_value_discarded')
+
+# TestSuite generated from
+const _source: String = '${source_resource_path}'
+"
+Shortcuts/editor/run_test_debug=PackedInt32Array(4194337)
+Shortcuts/editor/create_test=PackedInt32Array(4194341)
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
