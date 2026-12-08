@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bbwgtxn0rbesk"]
+
+[ext_resource type="Texture2D" uid="uid://beafosn3dxfqn" path="res://icon.svg" id="1_kmbwu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rpek1"]
+size = Vector2(116, 113)
+
+[node name="Bead" type="Node2D" unique_id=654843057]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1957510034]
+texture = ExtResource("1_kmbwu")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1249926404]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=129052234]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_rpek1")
