@@ -1,6 +1,8 @@
 class_name Bead
 extends Node2D
 
+signal BeadTouched(bead: Bead)
+
 @export var bead_value: BeadValue = BeadValue.ONE
 @export var bead_order: BeadOrder = BeadOrder.FIRST
 
@@ -25,4 +27,4 @@ func toggle_bead():
 # listen for click on a specific bead, signal to the Rod that it needs to be toggled
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.is_pressed():
-		toggle_bead()
+		BeadTouched.emit(self)

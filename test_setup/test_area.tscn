@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ddsntqioesyi7"]
+
+[ext_resource type="PackedScene" uid="uid://clbmohglx3bc4" path="res://scenes/RodUnit/RodUnit.tscn" id="1_m67ec"]
+
+[node name="TestArea" type="Node2D" unique_id=1666235147]
+
+[node name="RodUnit" parent="." unique_id=159019416 instance=ExtResource("1_m67ec")]
+position = Vector2(525, 332.00003)
+scale = Vector2(0.7, 0.7)
