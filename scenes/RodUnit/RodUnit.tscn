@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://clbmohglx3bc4"]
+
+[ext_resource type="Texture2D" uid="uid://beafosn3dxfqn" path="res://icon.svg" id="1_hteqt"]
+[ext_resource type="PackedScene" uid="uid://bbwgtxn0rbesk" path="res://scenes/Bead/Bead.tscn" id="2_uijop"]
+
+[node name="RodUnit" type="Node2D" unique_id=159019416]
+
+[node name="Rod" type="Sprite2D" parent="." unique_id=1137334527]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(16.25, -14.749975)
+scale = Vector2(0.22265625, 5.7070317)
+texture = ExtResource("1_hteqt")
+
+[node name="FourthBead" parent="." unique_id=654843057 groups=["Beads"] instance=ExtResource("2_uijop")]
+position = Vector2(15, 279)
+bead_value = 1
+bead_order = 4
+
+[node name="ThirdBead" parent="." unique_id=448781791 groups=["Beads"] instance=ExtResource("2_uijop")]
+position = Vector2(14, 151)
+bead_value = 1
+bead_order = 3
+
+[node name="SecondBead" parent="." unique_id=2014907659 groups=["Beads"] instance=ExtResource("2_uijop")]
+position = Vector2(14, 24)
+bead_value = 1
+bead_order = 2
+
+[node name="FirstBead" parent="." unique_id=2117521946 groups=["Beads"] instance=ExtResource("2_uijop")]
+position = Vector2(13, -101)
+bead_value = 1
+
+[node name="TopBead" parent="." unique_id=254989670 groups=["Beads"] instance=ExtResource("2_uijop")]
+position = Vector2(16, -312)
+bead_order = 5
+
+[node name="Bar" type="Sprite2D" parent="." unique_id=880840495]
+modulate = Color(0.10810696, 0.10022525, 1.8049032e-08, 1)
+position = Vector2(17.999998, -209.99998)
+scale = Vector2(1.2910155, 0.10937497)
+texture = ExtResource("1_hteqt")
