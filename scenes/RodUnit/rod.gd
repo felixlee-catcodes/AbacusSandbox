@@ -36,11 +36,13 @@ func toggle_lower_bead(index: int) -> bool:
 		return false
 		
 	var make_active: bool = not _lower_active[index]
+	print("make active? ", make_active)
 	
 	# then iterate over subsequent indices for contiguous state changes
 	for i in range(LOWER_BEAD_COUNT):
 		if make_active:
-			_lower_active[i] = i < index
+			print(i, index)
+			_lower_active[i] = i <= index
 		elif i >= index:
 				_lower_active[i] = false
 	
