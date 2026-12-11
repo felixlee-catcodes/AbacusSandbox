@@ -7,14 +7,18 @@ extends GdUnitTestSuite
 # TestSuite generated from
 const _source: String = 'res://scenes/RodUnit/rod.gd'
 
+var rod: RodState
+
+func before() -> void:
+	rod = RodState.new()
+
+
 func test_new_rod_returns_zero() -> void:
-	var new_rod: RodState = RodState.new()
-	var result: int = new_rod.get_value()
+	var result: int = rod.get_value()
 	assert_int(result).is_equal(0)
 
 
-func test_toggled_bead_becomes_active() -> void:
-	var rod: RodState = RodState.new()
+func test_target_bead_becomes_active_when_toggled() -> void:
 	# when a the 1st bottom bead is toggled
 	rod.toggle_lower_bead(0)
 	
