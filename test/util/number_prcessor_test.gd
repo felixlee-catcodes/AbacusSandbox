@@ -13,6 +13,7 @@ func before() -> void:
 	num_processor = NumberProcessor.new()
 
 
+#region number_to_string tests
 func test_number_to_string_does_not_return_null_with_valid_input() -> void:
 	# given valid input
 	var input: int = 7
@@ -33,8 +34,9 @@ func test_number_to_string_returns_number_as_string(num_in: int, str_out: String
 	
 	# result is a string of the input number
 	assert_str(result).is_equal(str_out)
+#endregion
 
-
+#region split_number method tests
 func test_split_number_returns_array_of_ints() -> void:
 	# given in input integer
 	var input_int: int = 7
@@ -64,3 +66,25 @@ func test_split_number_elements_retain_input_order(input: int, output: Array[int
 	# retains the order of digits in the output array
 	assert_array(result).contains_exactly(output)
 	assert_array(result).contains_same_exactly(output)
+#endregion
+
+#region accepting/processing input tests
+func test_accept_input_returns_false_when_not_enough_ints_passed() -> void:
+	# passing only one number into accept input
+	var result: bool = num_processor.accept_input([1], NumberProcessor.Operation.ADDITION)
+	
+	# returns false
+	assert_bool(result).is_false()
+
+func test_accept_input_creates_array_of_split_numbers_and_size_matches_number_of_inputs()-> void:
+	# given a valid array of integer inputs
+	var int_array: PackedInt32Array = [12, 23, 34]
+	num_processor.accept_input(int_array, NumberProcessor.Operation.ADDITION)
+	
+	# an array of the split ints is populated
+	var result: PackedInt32Array = num_processor.arrayed_input
+	assert_array(result).is_not_empty()
+	
+	# and its size matched the # of original inputs
+	assert_array(result).has_size(int_array.size())
+#endregion
