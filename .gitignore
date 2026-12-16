@@ -3,3 +3,6 @@
 /android/
 /addons/gdUnit4/
 /addons/.gdunit_update
+
+# GdUnit ignores
+/reports/
