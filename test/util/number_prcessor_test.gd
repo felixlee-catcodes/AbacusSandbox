@@ -9,7 +9,7 @@ const _source: String = 'res://util/number_prcessor.gd'
 
 var num_processor: NumberProcessor
 
-func before_test() -> void:
+func before() -> void:
 	num_processor = NumberProcessor.new()
 
 
@@ -35,10 +35,32 @@ func test_number_to_string_returns_number_as_string(num_in: int, str_out: String
 	assert_str(result).is_equal(str_out)
 
 
-#func test_split_number_returns_single_digit_array() -> void:
-#	# passing a single digit int into split_number
-#	var single_digit: int = 1
-#	
-#	var result = num_processor.split_number(single_digit)
-#	
-#	assert_array(result).contains_exactly([1])
+func test_split_number_returns_array_of_ints() -> void:
+	# given in input integer
+	var input_int: int = 7
+	
+	# passing it into split_number
+	var result = num_processor.split_number(input_int)
+	
+	# outputs an array with length...
+	assert_array(result).is_not_empty()
+
+
+func test_split_number_elements_match_length(number: int, digit_count: int, _test_parameters := [ [1, 1], [23, 2], [456, 3]]) -> void:
+	# given inputs of varying length
+	var input: int = number
+	
+	# passing them into the function
+	var result = num_processor.split_number(input)
+	
+	# the length of each number array matches the number of digits
+	assert_array(result).has_size(digit_count)
+
+
+func test_split_number_elements_retain_input_order(input: int, output: Array[int], _test_parameters := [[321, [3, 2, 1]], [4404, [4, 4, 0, 4]], [5678901, [5,6,7,8,9,0,1]]]) -> void:
+	# passing a number into split_number
+	var result = num_processor.split_number(input)
+	
+	# retains the order of digits in the output array
+	assert_array(result).contains_exactly(output)
+	assert_array(result).contains_same_exactly(output)
