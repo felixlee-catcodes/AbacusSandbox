@@ -27,17 +27,36 @@ func prepare_inputs() -> bool:
 		input_a = running_total_over_rods
 		input_b = arrayed_input.pop_front()
 		
-	return execute_operation(input_a, input_b)
+	execute_operation(input_a, input_b)
+	
+	return true
 
 
-func execute_operation(_input_a: PackedInt32Array, _input_b: PackedInt32Array) -> bool:
-	return false
+func execute_operation(input_a: PackedInt32Array, input_b: PackedInt32Array) -> void:
+	# we want to know when we're done iterating over the shorter list of numbers,
+	# bc that means there's no more operations except maybe a carry-over to perform
+	# so we'll get a count of the shorter list's size, and use a counter to track when iteration is over
+	
+	var shorter_input: PackedInt32Array = input_a if input_a.size() <= input_b.size() else input_b
+	var longer_input: PackedInt32Array = input_b if input_a.size() <= input_b.size() else input_a
+	
+	var _max_execution_count: int = shorter_input.size()
+	var input_size_difference = longer_input.size() - shorter_input.size()
+	
+	var _place_counter = 0
+	
+	# start looping over input_a in reverse:
+	for idx in range(input_a.size(), 0, -1):
+		var _int_a: int = input_a[idx]
+		var _int_b: int = input_b[idx + input_size_difference] if input_b == longer_input else input_b[idx-input_size_difference]
+		pass
+	
 
 
 # accepts input and converts whole ints into arrays
 # Q: what if down the line we want to change the operation (addition & subtraction)?
 func accept_input(numbers: PackedInt32Array, _operation: Operation) -> bool:
-	
+	# TODO: add a validation check for if subtraction will result in a negative number
 	var is_accepted_input: bool
 	
 	if numbers.size() < 2:
