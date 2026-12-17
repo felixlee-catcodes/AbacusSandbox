@@ -9,7 +9,7 @@ const _source: String = 'res://util/number_prcessor.gd'
 
 var num_processor: NumberProcessor
 
-func before() -> void:
+func before_test() -> void:
 	num_processor = NumberProcessor.new()
 
 
@@ -87,4 +87,20 @@ func test_accept_input_creates_array_of_split_numbers_and_size_matches_number_of
 	
 	# and its size matched the # of original inputs
 	assert_array(result).has_size(int_array.size())
+#endregion
+
+#region prepare_input tests
+func test_prepare_inputs_method_modify_array_of_inputs() -> void:
+	# given an array of  valid inputs
+	num_processor.accept_input([123, 456, 789], NumberProcessor.Operation.ADDITION)
+	
+	# after preparing the initial 2 inputs
+	num_processor.prepare_inputs()
+	
+	# those inputs are popped from the array
+	var result = num_processor.arrayed_input
+	assert_array(result).not_contains([[1, 2, 3], [4, 5, 6]])
+
+#region operate method tests
+
 #endregion
