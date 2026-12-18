@@ -95,12 +95,23 @@ func test_prepare_inputs_method_modify_array_of_inputs() -> void:
 	num_processor.accept_input([123, 456, 789], NumberProcessor.Operation.ADDITION)
 	
 	# after preparing the initial 2 inputs
-	num_processor.prepare_inputs()
+	num_processor.get_inputs()
 	
 	# those inputs are popped from the array
 	var result = num_processor.arrayed_input
 	assert_array(result).not_contains([[1, 2, 3], [4, 5, 6]])
+#endregion
 
-#region operate method tests
-
+#region execute_operation method tests
+#func test_execute_operation_returns_result_object() -> void:
+#	num_processor.operation = NumberProcessor.Operation.ADDITION
+#	# given valid list of inputs
+#	var input_a: PackedInt32Array = [1, 2, 3]
+#	var input_b: PackedInt32Array = [4]
+#	
+#	# passed into execute operation
+#	var result: OperationResult = num_processor.execute_operation(input_a, input_b)
+#	
+#	# expect output to be of type OperationResult
+#	assert_array(result.get_result()).contains([7, false])
 #endregion
