@@ -10,7 +10,7 @@ const _source: String = 'res://util/number_prcessor.gd'
 var num_processor: NumberProcessor
 
 func before_test() -> void:
-	num_processor = NumberProcessor.new()
+	num_processor = NumberProcessor.new(4)
 
 
 #region number_to_string tests
@@ -103,15 +103,27 @@ func test_prepare_inputs_method_modify_array_of_inputs() -> void:
 #endregion
 
 #region execute_operation method tests
-#func test_execute_operation_returns_result_object() -> void:
-#	num_processor.operation = NumberProcessor.Operation.ADDITION
-#	# given valid list of inputs
-#	var input_a: PackedInt32Array = [1, 2, 3]
-#	var input_b: PackedInt32Array = [4]
+func test_process_inputs_updates_running_rods_totals() -> void:
+	# passing two valid inputs into the number processor
+	num_processor.accept_input([11, 5], NumberProcessor.Operation.ADDITION)
+	
+	# and  after getting and processing the inputs
+	num_processor.get_inputs()
+	
+	# the running total on the rods reflects the operation performed
+	var result = num_processor.running_total_over_rods
+	
+	assert_array(result).contains_exactly([0, 0, 1, 6])
+
+#func test_process_inputs_updates_running_totals_when_there_is_addition_carry_over() -> void:
+#	# passing two valid inputs which will require a carry over
+#	num_processor.accept_input([1, 10], NumberProcessor.Operation.ADDITION)
 #	
-#	# passed into execute operation
-#	var result: OperationResult = num_processor.execute_operation(input_a, input_b)
+#	# and  after getting and processing the inputs
+#	num_processor.get_inputs()
 #	
-#	# expect output to be of type OperationResult
-#	assert_array(result.get_result()).contains([7, false])
+#	# the running total on the rods reflects the operation performed
+#	var result = num_processor.running_total_over_rods
+#	
+#	assert_array(result).contains_exactly([0, 0, 1, 1])
 #endregion
