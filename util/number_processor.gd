@@ -15,8 +15,7 @@ var operation: Operation
 
 func _init(rod_count) -> void:
 	abacus_size = rod_count
-	running_total_over_rods.resize(abacus_size)
-	running_total_over_rods.fill(0)
+	reset_abacus()
 
 func get_inputs() -> bool:
 	if arrayed_input.is_empty():
@@ -125,6 +124,11 @@ func accept_input(numbers: PackedInt32Array, _operation: Operation) -> bool:
 	operation = _operation
 	
 	return is_accepted_input
+
+
+func reset_abacus() -> void:
+	running_total_over_rods.resize(abacus_size)
+	running_total_over_rods.fill(0)
 
 
 func split_number(num: int) -> Array[int]:
