@@ -105,7 +105,7 @@ func test_prepare_inputs_method_modify_array_of_inputs() -> void:
 #region execute_operation method tests
 func test_process_inputs_updates_running_rods_totals() -> void:
 	# passing two valid inputs into the number processor
-	num_processor.accept_input([11, 5], NumberProcessor.Operation.ADDITION)
+	num_processor.accept_input([5, 11], NumberProcessor.Operation.ADDITION)
 	
 	# and  after getting and processing the inputs
 	num_processor.get_inputs()
@@ -117,7 +117,7 @@ func test_process_inputs_updates_running_rods_totals() -> void:
 
 #func test_process_inputs_updates_running_totals_when_there_is_addition_carry_over() -> void:
 #	# passing two valid inputs which will require a carry over
-#	num_processor.accept_input([1, 10], NumberProcessor.Operation.ADDITION)
+#	num_processor.accept_input([1, 1], NumberProcessor.Operation.ADDITION)
 #	
 #	# and  after getting and processing the inputs
 #	num_processor.get_inputs()

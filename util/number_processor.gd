@@ -35,7 +35,7 @@ func get_inputs() -> bool:
 		input_a = running_total_over_rods
 		input_b = arrayed_input.pop_front()
 		
-	process_input(input_a, input_b)
+	process_input(running_total_over_rods, input_b)
 	
 	return true
 
@@ -54,17 +54,20 @@ func process_input(input_a: PackedInt32Array, input_b: PackedInt32Array):
 	
 	# iterating over input_a in reverse
 	for idx in range(input_a.size() - 1, 0, -1):
-		var int_a: int = input_a[idx]
-		var int_b: int = input_b[idx + input_size_difference] if input_b == longer_input else input_b[idx-input_size_difference]
-		var result: OperationResult = execute_operation(int_a, int_b)
+		# inner while statement not letting the outer loop's idx iterate
+		while abs(current_place) <= _max_execution_count:
+			var int_a: int = input_a[idx]
+			var int_b: int = input_b[idx + input_size_difference] if input_b == longer_input else input_b[idx-input_size_difference]
+			var result: OperationResult = execute_operation(int_a, int_b)
+			
+			# Question: how do i know which index to pass in?
+			await update_rod_value(result.rod_value, current_place)
+			
+			if result.carry_over:
+				await carry_one(current_place, operation)
 		
-		# Question: how do i know which index to pass in?
-		await update_rod_value(result.rod_value, current_place)
-		
-		if result.carry_over:
-			await carry_one(current_place, operation)
-		
-		current_place -= 1
+			current_place -= 1
+
 
 func update_rod_value(value: int, _current_place: int):
 	# might want to consider emitting a signal at some point in this function
@@ -80,7 +83,6 @@ func carry_one(_current_place: int, _operation: NumberProcessor.Operation):
 			running_total_over_rods[carry_to_idx] += 1
 		Operation.SUBTRACTION:
 			running_total_over_rods[carry_to_idx] -= 1
-
 
 
 func execute_operation(int_a: int, int_b: int) -> OperationResult:
