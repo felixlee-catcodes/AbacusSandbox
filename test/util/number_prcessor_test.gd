@@ -103,9 +103,15 @@ func test_prepare_inputs_method_modify_array_of_inputs() -> void:
 #endregion
 
 #region execute_operation method tests
-func test_process_inputs_updates_running_rods_totals() -> void:
+func test_process_inputs_updates_running_rods_totals_for_addition(input: PackedInt32Array, output: PackedInt32Array, _test_parameters := [
+	[[11, 5], [0, 0, 1, 6]],
+	[[5, 11], [0, 0, 1, 6]], 
+	[[111, 55],[0, 1, 6, 6]],
+	[[52, 205],[0, 2, 5, 7]],
+	[[135, 101],[0, 2, 3, 6]],
+]) -> void:
 	# passing two valid inputs into the number processor
-	num_processor.accept_input([5, 11], NumberProcessor.Operation.ADDITION)
+	num_processor.accept_input(input, NumberProcessor.Operation.ADDITION)
 	
 	# and  after getting and processing the inputs
 	num_processor.get_inputs()
@@ -113,7 +119,7 @@ func test_process_inputs_updates_running_rods_totals() -> void:
 	# the running total on the rods reflects the operation performed
 	var result = num_processor.running_total_over_rods
 	
-	assert_array(result).contains_exactly([0, 0, 1, 6])
+	assert_array(result).contains_exactly(output)
 
 #func test_process_inputs_updates_running_totals_when_there_is_addition_carry_over() -> void:
 #	# passing two valid inputs which will require a carry over

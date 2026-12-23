@@ -7,7 +7,7 @@ enum Operation {
 	}
 
 var abacus_size: int
-var current_place: int = -1
+#var current_place: int = -1
 var arrayed_input: Array = []
 var current_rod_values: PackedInt32Array = []
 var running_total_over_rods: Array = []
@@ -51,22 +51,40 @@ func process_input(input_a: PackedInt32Array, input_b: PackedInt32Array):
 	
 	var _max_execution_count: int = shorter_input.size()
 	var input_size_difference = longer_input.size() - shorter_input.size()
+	var current_place: int = -1
 	
-	# iterating over input_a in reverse
-	for idx in range(input_a.size() - 1, 0, -1):
-		# inner while statement not letting the outer loop's idx iterate
-		while abs(current_place) <= _max_execution_count:
-			var int_a: int = input_a[idx]
-			var int_b: int = input_b[idx + input_size_difference] if input_b == longer_input else input_b[idx-input_size_difference]
-			var result: OperationResult = execute_operation(int_a, int_b)
-			
-			# Question: how do i know which index to pass in?
-			await update_rod_value(result.rod_value, current_place)
-			
-			if result.carry_over:
-				await carry_one(current_place, operation)
+	var current_index: int = longer_input.size() - 1
+	
+	while abs(current_place) <= _max_execution_count:
+		var int_a: int = input_a[current_index]
+		var int_b: int = input_b[current_index - input_size_difference]
+		var result: Array = execute_operation(int_a, int_b).get_result()
+	
+		await update_rod_value(result[0], current_place)
 		
-			current_place -= 1
+		if result[1]:
+			await carry_one(current_place, operation)
+		
+		# iterating in reverse
+		current_index -= 1
+		current_place -= 1
+	
+	
+	## iterating over input_a in reverse
+	#for idx in range(input_a.size() - 1, 0, -1):
+	#	# inner while statement not letting the outer loop's idx iterate
+	#	while abs(current_place) <= _max_execution_count:
+	#		var int_a: int = input_a[idx]
+	#		var int_b: int = input_b[idx + input_size_difference] if input_b == longer_input else input_b[idx-input_size_difference]
+	#		var result: OperationResult = execute_operation(int_a, int_b)
+	#		
+	#		# Question: how do i know which index to pass in?
+	#		await update_rod_value(result.rod_value, current_place)
+	#		
+	#		if result.carry_over:
+	#			await carry_one(current_place, operation)
+	#	
+	#		current_place -= 1
 
 
 func update_rod_value(value: int, _current_place: int):
@@ -75,7 +93,7 @@ func update_rod_value(value: int, _current_place: int):
 	running_total_over_rods[target_rod_index] = value 
 
 
-func carry_one(_current_place: int, _operation: NumberProcessor.Operation):
+func carry_one(current_place: int, _operation: NumberProcessor.Operation):
 	var carry_to_idx: int = current_place - 1
 	
 	match _operation:
