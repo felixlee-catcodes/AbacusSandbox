@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://cdlsdpy5g4jgi"]
+
+[ext_resource type="Script" uid="uid://dt3k80xcq7yko" path="res://scenes/NumberInterface/number_interface.gd" id="1_ovqb0"]
+
+[node name="NumberInterface" type="Control" unique_id=100546573]
+layout_mode = 3
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -451.0
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("1_ovqb0")
+max_input_digits = 4
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1641712532]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1991804797]
+custom_minimum_size = Vector2(300, 400)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=1293303906]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Display" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=65410817]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "1234"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1533053624]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="ButtonGrid" type="GridContainer" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer" unique_id=180958219]
+custom_minimum_size = Vector2(280, 280)
+layout_mode = 2
+columns = 4
+
+[node name="Button" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1606169170]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "1"
+
+[node name="Button2" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=493446057]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "2"
+
+[node name="Button3" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1205651862]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "3"
+
+[node name="Button4" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1618175993]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "+"
+
+[node name="Button5" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1618973124]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "4"
+
+[node name="Button6" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1061230375]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "5"
+
+[node name="Button7" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1791280907]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "6"
+
+[node name="Button8" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=121736735]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "-"
+
+[node name="Button9" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1718385026]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "7"
+
+[node name="Button10" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1789256545]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "8"
+
+[node name="Button11" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=428792207]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "9"
+
+[node name="Button12" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=695945692]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "x"
+
+[node name="Button13" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1299960978]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "ac"
+
+[node name="Button14" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=643164697]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "0"
+
+[node name="Button15" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=460149409]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "="
+
+[node name="Button16" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1252047805]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "/"
