@@ -121,15 +121,33 @@ func test_process_inputs_updates_running_rods_totals_for_addition(input: PackedI
 	
 	assert_array(result).contains_exactly(output)
 
-#func test_process_inputs_updates_running_totals_when_there_is_addition_carry_over() -> void:
-#	# passing two valid inputs which will require a carry over
-#	num_processor.accept_input([1, 1], NumberProcessor.Operation.ADDITION)
-#	
-#	# and  after getting and processing the inputs
-#	num_processor.get_inputs()
-#	
-#	# the running total on the rods reflects the operation performed
-#	var result = num_processor.running_total_over_rods
-#	
-#	assert_array(result).contains_exactly([0, 0, 1, 1])
+
+func test_process_inputs_updates_running_totals_when_there_is_addition_carry_over(input: PackedInt32Array, output: PackedInt32Array, _test_parameters := [
+	[[11, 9], [0, 0, 2, 0]],
+	[[7, 7], [0, 0, 1, 4]], 
+	[[37, 37], [0, 0, 7, 4]],
+	[[1, 99],[0, 1, 0, 0]]
+]) -> void:
+	# passing two valid inputs which will require a carry over
+	num_processor.accept_input(input, NumberProcessor.Operation.ADDITION)
+	
+	# and  after getting and processing the inputs
+	num_processor.get_inputs()
+	
+	# the running total on the rods reflects the operation performed
+	var result = num_processor.running_total_over_rods
+	
+	assert_array(result).contains_exactly(output)
+
+
+func test_carrying_one_over_multiple_rods() -> void:
+	# given two valid inputs, whose sum will require multiple carrying over
+	num_processor.accept_input([99, 1], NumberProcessor.Operation.ADDITION)
+	
+	num_processor.get_inputs()
+	
+	# running total accurately reflects the carried digit(s)
+	var result = num_processor.running_total_over_rods
+	
+	assert_array(result).contains_exactly([0, 1, 0, 0])
 #endregion

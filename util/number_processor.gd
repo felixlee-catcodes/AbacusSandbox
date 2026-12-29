@@ -28,13 +28,14 @@ func get_inputs() -> bool:
 	if all_rods_equal_zero():
 		input_a = arrayed_input.pop_front()
 		input_b = arrayed_input.pop_front()
-		#current_rod_values = input_a
 		update_abacus_values(input_a)
 	
 	else:
 		input_a = running_total_over_rods
 		input_b = arrayed_input.pop_front()
 		
+	# change: here only send in the "next" input which currently is input_b
+	# and inside the method, reference and update the running_totals_over_rods variable
 	process_input(running_total_over_rods, input_b)
 	
 	return true
@@ -56,7 +57,9 @@ func process_input(input_a: PackedInt32Array, input_b: PackedInt32Array):
 	var current_index: int = longer_input.size() - 1
 	
 	while abs(current_place) <= _max_execution_count:
-		var int_a: int = input_a[current_index]
+		# Important: if a carry-over happens on the previous rod/iteration, 
+		# we need to reference the new running totals when grabbing the next int
+		var int_a: int = running_total_over_rods[current_index]
 		var int_b: int = input_b[current_index - input_size_difference]
 		var result: Array = execute_operation(int_a, int_b).get_result()
 	
@@ -68,23 +71,6 @@ func process_input(input_a: PackedInt32Array, input_b: PackedInt32Array):
 		# iterating in reverse
 		current_index -= 1
 		current_place -= 1
-	
-	
-	## iterating over input_a in reverse
-	#for idx in range(input_a.size() - 1, 0, -1):
-	#	# inner while statement not letting the outer loop's idx iterate
-	#	while abs(current_place) <= _max_execution_count:
-	#		var int_a: int = input_a[idx]
-	#		var int_b: int = input_b[idx + input_size_difference] if input_b == longer_input else input_b[idx-input_size_difference]
-	#		var result: OperationResult = execute_operation(int_a, int_b)
-	#		
-	#		# Question: how do i know which index to pass in?
-	#		await update_rod_value(result.rod_value, current_place)
-	#		
-	#		if result.carry_over:
-	#			await carry_one(current_place, operation)
-	#	
-	#		current_place -= 1
 
 
 func update_rod_value(value: int, _current_place: int):
@@ -95,6 +81,12 @@ func update_rod_value(value: int, _current_place: int):
 
 func carry_one(current_place: int, _operation: NumberProcessor.Operation):
 	var carry_to_idx: int = current_place - 1
+	
+	# check whether the number at target index is 9:
+	if running_total_over_rods[carry_to_idx] == 9:
+		running_total_over_rods[carry_to_idx] = 0
+		await carry_one(carry_to_idx, operation)
+		return 
 	
 	match _operation:
 		Operation.ADDITION:
