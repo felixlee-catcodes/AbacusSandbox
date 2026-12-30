@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cdlsdpy5g4jgi"]
 
 [ext_resource type="Script" uid="uid://dt3k80xcq7yko" path="res://scenes/NumberInterface/number_interface.gd" id="1_ovqb0"]
+[ext_resource type="Script" uid="uid://3idexn58l3fb" path="res://scenes/InputButton/input_button.gd" id="2_rm33q"]
 
 [node name="NumberInterface" type="Control" unique_id=100546573]
 layout_mode = 3
@@ -49,98 +50,126 @@ custom_minimum_size = Vector2(280, 280)
 layout_mode = 2
 columns = 4
 
-[node name="Button" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1606169170]
+[node name="1" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=304410315 groups=["InputDisplayButtons"]]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "1"
+script = ExtResource("2_rm33q")
+metadata/_custom_type_script = "uid://3idexn58l3fb"
 
-[node name="Button2" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=493446057]
+[node name="2" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=63965652 groups=["InputDisplayButtons"]]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "2"
+script = ExtResource("2_rm33q")
+metadata/_custom_type_script = "uid://3idexn58l3fb"
 
-[node name="Button3" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1205651862]
+[node name="3" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1362131616 groups=["InputDisplayButtons"]]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "3"
+script = ExtResource("2_rm33q")
+metadata/_custom_type_script = "uid://3idexn58l3fb"
 
-[node name="Button4" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1618175993]
+[node name="Plus" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=217231032 groups=["InputDisplayButtons"]]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "+"
+script = ExtResource("2_rm33q")
+metadata/_custom_type_script = "uid://3idexn58l3fb"
 
-[node name="Button5" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1618973124]
+[node name="4" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1173426689 groups=["InputDisplayButtons"]]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "4"
+script = ExtResource("2_rm33q")
+metadata/_custom_type_script = "uid://3idexn58l3fb"
 
-[node name="Button6" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1061230375]
+[node name="5" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=970246940 groups=["InputDisplayButtons"]]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "5"
+script = ExtResource("2_rm33q")
+metadata/_custom_type_script = "uid://3idexn58l3fb"
 
-[node name="Button7" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1791280907]
+[node name="6" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1339526714 groups=["InputDisplayButtons"]]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "6"
+script = ExtResource("2_rm33q")
+metadata/_custom_type_script = "uid://3idexn58l3fb"
 
-[node name="Button8" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=121736735]
+[node name="Minus" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1666230599 groups=["InputDisplayButtons"]]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "-"
+script = ExtResource("2_rm33q")
+metadata/_custom_type_script = "uid://3idexn58l3fb"
 
-[node name="Button9" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1718385026]
+[node name="7" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=114273185 groups=["InputDisplayButtons"]]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "7"
+script = ExtResource("2_rm33q")
+metadata/_custom_type_script = "uid://3idexn58l3fb"
 
-[node name="Button10" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1789256545]
+[node name="8" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=141541814 groups=["InputDisplayButtons"]]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "8"
+script = ExtResource("2_rm33q")
+metadata/_custom_type_script = "uid://3idexn58l3fb"
 
-[node name="Button11" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=428792207]
+[node name="9" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1623466758 groups=["InputDisplayButtons"]]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "9"
+script = ExtResource("2_rm33q")
+metadata/_custom_type_script = "uid://3idexn58l3fb"
 
-[node name="Button12" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=695945692]
+[node name="Multiply" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=2103467008 groups=["InputDisplayButtons"]]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "x"
+script = ExtResource("2_rm33q")
+metadata/_custom_type_script = "uid://3idexn58l3fb"
 
-[node name="Button13" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1299960978]
+[node name="ClearOrDelete" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1299960978]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "ac"
 
-[node name="Button14" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=643164697]
+[node name="0" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1714055245 groups=["InputDisplayButtons"]]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "0"
+script = ExtResource("2_rm33q")
+metadata/_custom_type_script = "uid://3idexn58l3fb"
 
-[node name="Button15" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=460149409]
+[node name="Submit" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=460149409]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "="
 
-[node name="Button16" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=1252047805]
+[node name="Divide" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid" unique_id=596443385 groups=["InputDisplayButtons"]]
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "/"
+script = ExtResource("2_rm33q")
+metadata/_custom_type_script = "uid://3idexn58l3fb"

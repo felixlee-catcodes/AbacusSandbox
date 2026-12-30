@@ -4,14 +4,21 @@ extends Control
 @onready var display: Label = $CenterContainer/PanelContainer/VBoxContainer/Display
 
 var max_output: int
+var current_input: String = ""
 
+# TODO: connect to input button
 func _ready() -> void:
 	set_max_output()
-
+	connect_to_button_signals()
 
 # TODO: use max_input_digits to set max_output
 func set_max_output() -> void:
 	pass
+
+
+func connect_to_button_signals() -> void:
+	for button in get_tree().get_nodes_in_group("InputDisplayButtons"):
+		button.key_pressed.connect(_on_key_pressed)
 
 
 func update_display() -> void:
@@ -35,3 +42,9 @@ func submit_input() -> void:
 	
 	if is_valid_input:
 		format_input()
+
+
+func _on_key_pressed(text: String) -> void:
+	current_input += text
+	print(current_input)
+	
