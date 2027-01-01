@@ -142,6 +142,7 @@ metadata/_custom_type_script = "uid://3idexn58l3fb"
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
+disabled = true
 text = "x"
 script = ExtResource("2_rm33q")
 metadata/_custom_type_script = "uid://3idexn58l3fb"
@@ -170,6 +171,7 @@ text = "="
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
+disabled = true
 text = "/"
 script = ExtResource("2_rm33q")
 metadata/_custom_type_script = "uid://3idexn58l3fb"
