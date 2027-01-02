@@ -1,5 +1,8 @@
 extends Control
 
+const OPERATORS: String = "+-/*"
+const NUMBERS: String = "0123456789"
+
 @export var max_input_digits: int
 @onready var display: Label = $CenterContainer/PanelContainer/VBoxContainer/Display
 @onready var clear_del_button: Button = $CenterContainer/PanelContainer/VBoxContainer/CenterContainer/ButtonGrid/ClearOrDelete
@@ -7,8 +10,7 @@ extends Control
 
 var max_output: int
 var current_input: String = "0"
-const OPERATORS: String = "+-/*"
-const NUMBERS: String = "0123456789"
+var parsed_input: Array[InputUnit]
 
 # TODO: connect to input button
 func _ready() -> void:
@@ -41,7 +43,7 @@ func _process(_delta: float) -> void:
 func set_max_output() -> void:
 	pass
 
-
+# TODO: connect to submit/equal button's pressed signal, passing current input
 func connect_to_button_signals() -> void:
 	for button in get_tree().get_nodes_in_group("InputDisplayButtons"):
 		button.key_pressed.connect(_on_key_pressed)
@@ -60,7 +62,7 @@ func validate_input() -> bool:
 
 # TODO: convert display text to abacus-friendly format
 # TODO: create custom data structure/object for abacus-friendly input
-func format_input_for_number_processor() -> void:
+func format_input_for_number_processor(_input_string: String) -> void:
 	pass
 
 
@@ -69,7 +71,7 @@ func submit_input() -> void:
 	var is_valid_input = validate_input()
 	
 	if is_valid_input:
-		format_input_for_number_processor()
+		format_input_for_number_processor(current_input)
 
 
 func update_input(input_text: String) -> void:
