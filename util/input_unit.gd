@@ -1,9 +1,13 @@
 class_name InputUnit
 extends RefCounted
 
-var number_set: Array[int]
+var number_set: Array[int] = []
 var operation: Operations.Operation
+var is_operator_set: bool = false
 
-func _init(numbers: Array[int],  op: Operations.Operation) -> void:
-	number_set = numbers
+
+func append_int(number: String) -> void:
+	number_set.append(number.to_int())
+
+func set_operation(op: Operations.Operation) -> void:
 	operation = op
